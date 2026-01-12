@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Luxury Fintech Light Theme */
+    --background: 210 20% 98%;
+    --foreground: 220 13% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 18%;
+
+    /* Bronze/Gold Primary */
+    --primary: 28 73% 31%;
+    --primary-foreground: 40 33% 96%;
+
+    /* Warm Secondary */
+    --secondary: 40 33% 96%;
+    --secondary-foreground: 28 73% 31%;
+
+    /* Muted Tones */
+    --muted: 40 20% 94%;
+    --muted-foreground: 220 9% 46%;
+
+    /* Gold Accent */
+    --accent: 43 74% 49%;
+    --accent-foreground: 220 13% 18%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 28 73% 31%;
+
+    --radius: 1rem;
+
+    /* Custom Colors */
+    --bronze: 28 73% 31%;
+    --bronze-light: 28 60% 45%;
+    --gold: 43 74% 49%;
+    --gold-light: 45 93% 58%;
+    --cream: 40 33% 96%;
+    --cream-dark: 40 20% 94%;
+    --charcoal: 220 13% 18%;
+    --charcoal-light: 220 9% 35%;
+
+    /* Gradients */
+    --gradient-bronze: linear-gradient(135deg, hsl(28, 73%, 31%) 0%, hsl(43, 74%, 49%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(43, 74%, 49%) 0%, hsl(45, 93%, 58%) 100%);
+    --gradient-premium: linear-gradient(135deg, hsl(28, 73%, 31%) 0%, hsl(28, 60%, 45%) 50%, hsl(43, 74%, 49%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(220 13% 18% / 0.08);
+    --shadow-card: 0 8px 30px -8px hsl(220 13% 18% / 0.12);
+    --shadow-elevated: 0 12px 40px -12px hsl(220 13% 18% / 0.15);
+    --shadow-neumorphic: 6px 6px 16px hsl(220 13% 18% / 0.06), -6px -6px 16px hsl(0 0% 100% / 0.8);
+    --shadow-neumorphic-inset: inset 4px 4px 12px hsl(220 13% 18% / 0.08), inset -4px -4px 12px hsl(0 0% 100% / 0.9);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .gradient-bronze {
+    background: var(--gradient-bronze);
+  }
+
+  .gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .gradient-premium {
+    background: var(--gradient-premium);
+  }
+
+  .text-gradient-bronze {
+    background: var(--gradient-bronze);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-neumorphic {
+    box-shadow: var(--shadow-neumorphic);
+  }
+
+  .shadow-neumorphic-inset {
+    box-shadow: var(--shadow-neumorphic-inset);
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 rounded-2xl;
+    box-shadow: var(--shadow-card);
+  }
+
+  .premium-card {
+    @apply bg-card border border-border/30 rounded-2xl;
+    box-shadow: var(--shadow-neumorphic);
+  }
+
+  .mining-button {
+    @apply relative overflow-hidden rounded-full;
+    box-shadow: 
+      0 0 0 4px hsl(var(--cream)),
+      0 0 0 8px hsl(var(--bronze) / 0.3),
+      var(--shadow-elevated);
+  }
+
+  .mining-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-premium);
+    border-radius: inherit;
+  }
+
+  .bottom-nav {
+    @apply fixed bottom-0 left-0 right-0 bg-card/95 backdrop-blur-xl border-t border-border/50;
+    box-shadow: 0 -4px 20px -4px hsl(220 13% 18% / 0.1);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .nav-item {
+    @apply flex flex-col items-center justify-center py-2 px-3 transition-all duration-200;
+  }
+
+  .nav-item.active {
+    @apply text-primary;
+  }
+
+  .nav-item:not(.active) {
+    @apply text-muted-foreground;
+  }
+
+  .floating-particle {
+    @apply absolute pointer-events-none font-bold;
+    animation: floatUp 1s ease-out forwards;
+  }
+
+  @keyframes floatUp {
+    0% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-100px) scale(0.5);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 
+        0 0 0 4px hsl(var(--cream)),
+        0 0 0 8px hsl(var(--bronze) / 0.3),
+        0 0 30px hsl(var(--gold) / 0.3);
+    }
+    50% {
+      box-shadow: 
+        0 0 0 4px hsl(var(--cream)),
+        0 0 0 12px hsl(var(--bronze) / 0.4),
+        0 0 50px hsl(var(--gold) / 0.5);
+    }
+  }
+
+  .mining-button-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes spin-wheel {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(var(--target-rotation));
+    }
+  }
+
+  .spin-ticker {
+    animation: ticker-bump 0.1s ease-out;
+  }
+
+  @keyframes ticker-bump {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(2px) rotate(5deg); }
+  }
+
+  @keyframes light-burst {
+    0% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(2);
+    }
+  }
+
+  .light-burst {
+    animation: light-burst 0.6s ease-out forwards;
+  }
+
+  .escrow-progress {
+    @apply h-1 rounded-full overflow-hidden bg-muted;
+  }
+
+  .escrow-progress-bar {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+    background: var(--gradient-bronze);
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
